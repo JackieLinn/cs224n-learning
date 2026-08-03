@@ -30,19 +30,19 @@ I love natural language processing
 
 一个训练对记作：
 
-$$
+```math
 (c,o)
-$$
+```
 
 其中：
 
-$$
-c:	ext{当前中心词}
-$$
+```math
+c:\text{当前中心词}
+```
 
-$$
-o:	ext{当前真实出现的上下文词}
-$$
+```math
+o:\text{当前真实出现的上下文词}
+```
 
 这里的核心思想是：
 
@@ -56,44 +56,44 @@ $$
 
 Lecture 01 中的 Skip-gram 目标函数是：
 
-$$
+```math
 J(\theta)
 =
 -\frac{1}{T}
 \sum_{t=1}^{T}
 \sum_{\substack{-m\le j\le m\\j\ne 0}}
 \log P(w_{t+j}\mid w_t;\theta)
-$$
+```
 
 各个符号的含义如下。
 
-$$
-T:	ext{语料中的位置总数}
-$$
+```math
+T:\text{语料中的位置总数}
+```
 
-$$
-t:	ext{当前中心词所在的位置}
-$$
+```math
+t:\text{当前中心词所在的位置}
+```
 
-$$
-w_t:	ext{第 }t\text{ 个位置上的中心词}
-$$
+```math
+w_t:\text{第 }t\text{ 个位置上的中心词}
+```
 
-$$
-m:	ext{窗口半径}
-$$
+```math
+m:\text{窗口半径}
+```
 
-$$
-j:	ext{相对于中心位置的偏移量}
-$$
+```math
+j:\text{相对于中心位置的偏移量}
+```
 
-$$
-w_{t+j}:	ext{偏移 }j\text{ 后得到的上下文词}
-$$
+```math
+w_{t+j}:\text{偏移 }j\text{ 后得到的上下文词}
+```
 
-$$
-\theta:	ext{模型的全部可训练参数}
-$$
+```math
+\theta:\text{模型的全部可训练参数}
+```
 
 内层求和表示：对于每一个中心词，都考虑它左右窗口内的上下文词。
 
@@ -103,21 +103,21 @@ $$
 
 当窗口半径为：
 
-$$
+```math
 m=2
-$$
+```
 
 允许的偏移量是：
 
-$$
+```math
 j\in\{-2,-1,1,2\}
-$$
+```
 
 这里没有零，因为目标函数明确要求：
 
-$$
+```math
 j\ne 0
-$$
+```
 
 因此，中心位置本身不会作为自己的上下文位置。
 
@@ -127,9 +127,9 @@ $$
 
 不会使用同一个位置上的中心词自己，因为：
 
-$$
+```math
 j=0
-$$
+```
 
 被排除了。
 
@@ -159,15 +159,15 @@ very very good
 
 例如，窗口半径是：
 
-$$
+```math
 m=2
-$$
+```
 
 句子的第一个词作为中心词时，左边没有词，因此只使用右边最多两个词。
 
 有效上下文位置可以写成：
 
-$$
+```math
 \left\{
  w_{t+j}
  \ \middle|\ 
@@ -175,7 +175,7 @@ $$
  \ j\ne 0,
  \ 1\le t+j\le T
 \right\}
-$$
+```
 
 因此，句首第一个词通常仍然可以作为中心词，只是它拥有的上下文数量少于句子中间的词。
 
@@ -189,53 +189,53 @@ $$
 
 对于词表中的每一个词，Skip-gram 定义两套向量。
 
-$$
-v_w:	ext{词 }w\text{ 作为中心词时使用的向量}
-$$
+```math
+v_w:\text{词 }w\text{ 作为中心词时使用的向量}
+```
 
-$$
-u_w:	ext{词 }w\text{ 作为上下文候选词时使用的向量}
-$$
+```math
+u_w:\text{词 }w\text{ 作为上下文候选词时使用的向量}
+```
 
 例如单词 `banking`：
 
-$$
-v_{\text{banking}}:	ext{当 banking 是中心词时使用}
-$$
+```math
+v_{\text{banking}}:\text{当 banking 是中心词时使用}
+```
 
-$$
-u_{\text{banking}}:	ext{当 banking 是上下文候选词时使用}
-$$
+```math
+u_{\text{banking}}:\text{当 banking 是上下文候选词时使用}
+```
 
 如果词表大小为：
 
-$$
+```math
 |V|
-$$
+```
 
 每个向量的维度为：
 
-$$
+```math
 d
-$$
+```
 
 那么模型大约包含：
 
-$$
+```math
 2|V|d
-$$
+```
 
 个标量参数。
 
 全部参数可以记为：
 
-$$
+```math
 \theta
 =
 \left\{
  v_w,u_w\mid w\in V
 \right\}
-$$
+```
 
 ---
 
@@ -247,27 +247,27 @@ $$
 
 对于任意候选词，计算点积：
 
-$$
+```math
 s_w=u_w^{\top}v_c
-$$
+```
 
 其中：
 
-$$
-c:	ext{当前中心词}
-$$
+```math
+c:\text{当前中心词}
+```
 
-$$
-w:	ext{词表中的一个候选上下文词}
-$$
+```math
+w:\text{词表中的一个候选上下文词}
+```
 
-$$
-v_c:	ext{中心词 }c\text{ 的中心向量}
-$$
+```math
+v_c:\text{中心词 }c\text{ 的中心向量}
+```
 
-$$
-u_w:	ext{候选词 }w\text{ 的上下文向量}
-$$
+```math
+u_w:\text{候选词 }w\text{ 的上下文向量}
+```
 
 点积越大，模型就越倾向于认为候选词和中心词匹配。
 
@@ -279,11 +279,11 @@ $$
 
 将分数指数化：
 
-$$
+```math
 \exp(s_w)
 =
 \exp(u_w^{\top}v_c)
-$$
+```
 
 指数化有两个主要作用：
 
@@ -295,40 +295,40 @@ $$
 
 真实上下文词的条件概率为：
 
-$$
+```math
 P(o\mid c)
 =
 \frac{\exp(u_o^{\top}v_c)}
 {\sum_{w\in V}\exp(u_w^{\top}v_c)}
-$$
+```
 
 其中：
 
-$$
-o:	ext{当前真实上下文词}
-$$
+```math
+o:\text{当前真实上下文词}
+```
 
-$$
-V:	ext{整个词表集合}
-$$
+```math
+V:\text{整个词表集合}
+```
 
 分子是正确词的未归一化权重：
 
-$$
+```math
 \exp(u_o^{\top}v_c)
-$$
+```
 
 分母是整个词表所有候选词权重之和：
 
-$$
+```math
 \sum_{w\in V}\exp(u_w^{\top}v_c)
-$$
+```
 
 归一化后满足：
 
-$$
+```math
 \sum_{w\in V}P(w\mid c)=1
-$$
+```
 
 所以 Softmax 的核心思想可以概括为：
 
@@ -340,9 +340,9 @@ $$
 
 分母使用的是整个词表：
 
-$$
+```math
 V
-$$
+```
 
 不是当前窗口中的几个词。
 
@@ -352,13 +352,13 @@ $$
 
 假设窗口中真实出现的是 `sat`，那么分子使用：
 
-$$
+```math
 u_{\text{sat}}
-$$
+```
 
 但是分母仍然包括词表中的全部候选词，例如：
 
-$$
+```math
 \exp(u_{\text{cat}}^{\top}v_c)
 +
 \exp(u_{\text{sat}}^{\top}v_c)
@@ -366,7 +366,7 @@ $$
 \exp(u_{\text{on}}^{\top}v_c)
 +
 \cdots
-$$
+```
 
 ---
 
@@ -374,103 +374,103 @@ $$
 
 ### 5.1 词表与语料位置
 
-$$
-V:	ext{整个词表集合}
-$$
+```math
+V:\text{整个词表集合}
+```
 
-$$
-|V|:	ext{词表中的词类型数量}
-$$
+```math
+|V|:\text{词表中的词类型数量}
+```
 
-$$
-T:	ext{训练语料中的位置总数}
-$$
+```math
+T:\text{训练语料中的位置总数}
+```
 
-$$
-t:	ext{当前中心位置}
-$$
+```math
+t:\text{当前中心位置}
+```
 
-$$
-w_t:	ext{位置 }t\text{ 上的词}
-$$
+```math
+w_t:\text{位置 }t\text{ 上的词}
+```
 
 ---
 
 ### 5.2 窗口符号
 
-$$
-m:	ext{窗口半径}
-$$
+```math
+m:\text{窗口半径}
+```
 
-$$
-j:	ext{相对中心位置的偏移量}
-$$
+```math
+j:\text{相对中心位置的偏移量}
+```
 
-$$
-w_{t+j}:	ext{偏移位置上的上下文词}
-$$
+```math
+w_{t+j}:\text{偏移位置上的上下文词}
+```
 
 ---
 
 ### 5.3 单个训练对的符号
 
-$$
-c:	ext{当前中心词}
-$$
+```math
+c:\text{当前中心词}
+```
 
-$$
-o:	ext{当前真实上下文词}
-$$
+```math
+o:\text{当前真实上下文词}
+```
 
-$$
-v_c:	ext{中心词 }c\text{ 的中心向量}
-$$
+```math
+v_c:\text{中心词 }c\text{ 的中心向量}
+```
 
-$$
-u_o:	ext{真实上下文词 }o\text{ 的上下文向量}
-$$
+```math
+u_o:\text{真实上下文词 }o\text{ 的上下文向量}
+```
 
 ---
 
 ### 5.4 求和与求导时的符号
 
-$$
-w:	ext{当前选定并准备分析的任意候选词}
-$$
+```math
+w:\text{当前选定并准备分析的任意候选词}
+```
 
-$$
-u_w:	ext{候选词 }w\text{ 的上下文向量}
-$$
+```math
+u_w:\text{候选词 }w\text{ 的上下文向量}
+```
 
-$$
-x:	ext{遍历整个词表时使用的临时求和下标}
-$$
+```math
+x:\text{遍历整个词表时使用的临时求和下标}
+```
 
-$$
-u_x:	ext{求和遍历到词 }x\text{ 时使用的上下文向量}
-$$
+```math
+u_x:\text{求和遍历到词 }x\text{ 时使用的上下文向量}
+```
 
 关键区别是：
 
-$$
-o:	ext{真实答案}
-$$
+```math
+o:\text{真实答案}
+```
 
-$$
-w:	ext{当前准备对其向量求导的候选词}
-$$
+```math
+w:\text{当前准备对其向量求导的候选词}
+```
 
-$$
-x:	ext{求和过程中依次遍历的临时变量}
-$$
+```math
+x:\text{求和过程中依次遍历的临时变量}
+```
 
 求和下标本身没有特殊语义。因此：
 
-$$
+```math
 \sum_{x\in V}\exp(u_x^{\top}v_c)
 =
 \sum_{i\in V}\exp(u_i^{\top}v_c)
-$$
+```
 
 只是换了一个临时字母，数学含义完全相同。
 
@@ -482,19 +482,19 @@ $$
 
 模型希望真实上下文词在给定中心词时都拥有较高概率，因此整个语料的似然可以写成：
 
-$$
+```math
 L(\theta)
 =
 \prod_{t=1}^{T}
 \prod_{\substack{-m\le j\le m\\j\ne 0}}
 P(w_{t+j}\mid w_t;\theta)
-$$
+```
 
 训练希望最大化：
 
-$$
+```math
 L(\theta)
-$$
+```
 
 ---
 
@@ -502,13 +502,13 @@ $$
 
 乘积不方便求导和数值计算，因此取对数：
 
-$$
+```math
 \log L(\theta)
 =
 \sum_{t=1}^{T}
 \sum_{\substack{-m\le j\le m\\j\ne 0}}
 \log P(w_{t+j}\mid w_t;\theta)
-$$
+```
 
 由于对数函数单调递增，最大化原似然和最大化对数似然具有相同的最优点。
 
@@ -518,14 +518,14 @@ $$
 
 机器学习通常把问题写成最小化损失，因此定义负平均对数似然：
 
-$$
+```math
 J(\theta)
 =
 -\frac{1}{T}
 \sum_{t=1}^{T}
 \sum_{\substack{-m\le j\le m\\j\ne 0}}
 \log P(w_{t+j}\mid w_t;\theta)
-$$
+```
 
 核心思想是：
 
@@ -537,84 +537,84 @@ $$
 
 为了推导梯度，先只研究一个训练对：
 
-$$
+```math
 (c,o)
-$$
+```
 
 单样本负对数损失定义为：
 
-$$
+```math
 J_{c,o}
 =
 -\log P(o\mid c)
-$$
+```
 
 Softmax 概率是：
 
-$$
+```math
 P(o\mid c)
 =
 \frac{\exp(u_o^{\top}v_c)}
 {\sum_{x\in V}\exp(u_x^{\top}v_c)}
-$$
+```
 
 定义 Softmax 分母：
 
-$$
+```math
 Z
 =
 \sum_{x\in V}\exp(u_x^{\top}v_c)
-$$
+```
 
 于是：
 
-$$
+```math
 J_{c,o}
 =
 -\log\left(
 \frac{\exp(u_o^{\top}v_c)}{Z}
 \right)
-$$
+```
 
 利用对数商法则：
 
-$$
+```math
 \log\left(\frac{a}{b}\right)
 =
 \log a-\log b
-$$
+```
 
 以及：
 
-$$
+```math
 \log\exp(z)=z
-$$
+```
 
 可得：
 
-$$
+```math
 J_{c,o}
 =
 -u_o^{\top}v_c
 +
 \log\sum_{x\in V}\exp(u_x^{\top}v_c)
-$$
+```
 
 这个式子是后续推导的核心。
 
 第一项：
 
-$$
+```math
 -u_o^{\top}v_c
-$$
+```
 
 会推动真实中心词和真实上下文词的点积增大。
 
 第二项：
 
-$$
+```math
 \log\sum_{x\in V}\exp(u_x^{\top}v_c)
-$$
+```
 
 表示所有候选词之间的竞争和归一化。
 
@@ -624,49 +624,49 @@ $$
 
 现在对中心词向量求导：
 
-$$
+```math
 \frac{\partial J_{c,o}}{\partial v_c}
-$$
+```
 
 从单样本损失出发：
 
-$$
+```math
 J_{c,o}
 =
 -u_o^{\top}v_c+
 \log Z
-$$
+```
 
 ---
 
 ### 8.1 第一项的导数
 
-$$
+```math
 \frac{\partial}{\partial v_c}
 \left(-u_o^{\top}v_c\right)
 =
 -u_o
-$$
+```
 
 原因是点积展开为：
 
-$$
+```math
 u_o^{\top}v_c
 =
 \sum_{i=1}^{d}(u_o)_i(v_c)_i
-$$
+```
 
 对整个向量求梯度后，得到：
 
-$$
+```math
 u_o
-$$
+```
 
 再保留原式中的负号，就得到：
 
-$$
+```math
 -u_o
-$$
+```
 
 ---
 
@@ -674,63 +674,63 @@ $$
 
 根据链式法则：
 
-$$
+```math
 \frac{\partial}{\partial v_c}\log Z
 =
 \frac{1}{Z}
 \frac{\partial Z}{\partial v_c}
-$$
+```
 
 而：
 
-$$
+```math
 Z
 =
 \sum_{x\in V}\exp(u_x^{\top}v_c)
-$$
+```
 
 所以：
 
-$$
+```math
 \frac{\partial Z}{\partial v_c}
 =
 \sum_{x\in V}
 \frac{\partial}{\partial v_c}
 \exp(u_x^{\top}v_c)
-$$
+```
 
 对其中一项使用链式法则：
 
-$$
+```math
 \frac{\partial}{\partial v_c}
 \exp(u_x^{\top}v_c)
 =
 \exp(u_x^{\top}v_c)
 \frac{\partial}{\partial v_c}
 (u_x^{\top}v_c)
-$$
+```
 
 又因为：
 
-$$
+```math
 \frac{\partial}{\partial v_c}
 (u_x^{\top}v_c)
 =
 u_x
-$$
+```
 
 因此：
 
-$$
+```math
 \frac{\partial Z}{\partial v_c}
 =
 \sum_{x\in V}
 \exp(u_x^{\top}v_c)u_x
-$$
+```
 
 代回对数的导数：
 
-$$
+```math
 \frac{\partial}{\partial v_c}\log Z
 =
 \frac{
@@ -739,11 +739,11 @@ $$
 {
 \sum_{w\in V}\exp(u_w^{\top}v_c)
 }
-$$
+```
 
 将公共分母移入求和：
 
-$$
+```math
 \frac{\partial}{\partial v_c}\log Z
 =
 \sum_{x\in V}
@@ -754,21 +754,21 @@ $$
 \sum_{w\in V}\exp(u_w^{\top}v_c)
 }
 u_x
-$$
+```
 
 前面的分数正是：
 
-$$
+```math
 P(x\mid c)
-$$
+```
 
 所以：
 
-$$
+```math
 \frac{\partial}{\partial v_c}\log Z
 =
 \sum_{x\in V}P(x\mid c)u_x
-$$
+```
 
 ---
 
@@ -776,60 +776,60 @@ $$
 
 最终得到：
 
-$$
+```math
 \frac{\partial J_{c,o}}{\partial v_c}
 =
 \sum_{x\in V}P(x\mid c)u_x-u_o
-$$
+```
 
 其中：
 
-$$
+```math
 \sum_{x\in V}P(x\mid c)u_x
-$$
+```
 
 是模型按照当前预测概率，对所有候选上下文向量计算的加权平均。
 
 它也可以写成期望：
 
-$$
+```math
 \mathbb{E}_{x\sim P(\cdot\mid c)}[u_x]
-$$
+```
 
 因此，中心向量梯度的核心思想是：
 
-$$
+```math
 \frac{\partial J}{\partial v_c}
 =
 \text{模型预测的上下文向量期望}
 -
 \text{真实上下文向量}
-$$
+```
 
 如果研究的是对数似然而不是负对数损失，那么符号相反：
 
-$$
+```math
 \frac{\partial\log P(o\mid c)}{\partial v_c}
 =
 u_o-
 \sum_{x\in V}P(x\mid c)u_x
-$$
+```
 
 也就是：
 
-$$
+```math
 \text{对数似然梯度}
 =
 \text{observed}-\text{expected}
-$$
+```
 
 而负对数损失是：
 
-$$
+```math
 \text{负对数损失梯度}
 =
 \text{expected}-\text{observed}
-$$
+```
 
 ---
 
@@ -843,31 +843,31 @@ $$
 
 当前选定的候选词记作：
 
-$$
+```math
 w
-$$
+```
 
 它对应的上下文向量是：
 
-$$
+```math
 u_w
-$$
+```
 
 要求的梯度是：
 
-$$
+```math
 \frac{\partial J_{c,o}}{\partial u_w}
-$$
+```
 
 仍然从：
 
-$$
+```math
 J_{c,o}
 =
 -u_o^{\top}v_c
 +
 \log\sum_{x\in V}\exp(u_x^{\top}v_c)
-$$
+```
 
 出发。
 
@@ -877,29 +877,29 @@ $$
 
 Softmax 分母包含整个词表：
 
-$$
+```math
 \sum_{x\in V}\exp(u_x^{\top}v_c)
-$$
+```
 
 这里的：
 
-$$
+```math
 x
-$$
+```
 
 只是求和用的临时下标。
 
 例如词表是：
 
-$$
+```math
 V
 =
 \{\text{cat},\text{sat},\text{on},\text{mat}\}
-$$
+```
 
 那么分母展开为：
 
-$$
+```math
 \exp(u_{\text{cat}}^{\top}v_c)
 +
 \exp(u_{\text{sat}}^{\top}v_c)
@@ -907,19 +907,19 @@ $$
 \exp(u_{\text{on}}^{\top}v_c)
 +
 \exp(u_{\text{mat}}^{\top}v_c)
-$$
+```
 
 所以：
 
-$$
+```math
 u_x
-$$
+```
 
 只是表示求和进行到候选词：
 
-$$
+```math
 x
-$$
+```
 
 时使用的上下文向量。
 
@@ -929,61 +929,61 @@ $$
 
 当前真实上下文词是：
 
-$$
+```math
 o
-$$
+```
 
 当前准备对其向量求导的候选词是：
 
-$$
+```math
 w
-$$
+```
 
 条件：
 
-$$
+```math
 w=o
-$$
+```
 
 表示：当前选中的候选词恰好就是真实答案。
 
 例如当前训练对是：
 
-$$
+```math
 (c,o)
 =
 (\text{cat},\text{sat})
-$$
+```
 
 当研究：
 
-$$
+```math
 u_{\text{sat}}
-$$
+```
 
 时，有：
 
-$$
+```math
 w=o=\text{sat}
-$$
+```
 
 当研究：
 
-$$
+```math
 u_{\text{on}}
-$$
+```
 
 时，有：
 
-$$
+```math
 w=\text{on}\ne o
-$$
+```
 
 因此：
 
-$$
+```math
 w=o
-$$
+```
 
 不是新变量，也不是说两个向量偶然相等，而是在判断两个词表条目是否是同一个词。
 
@@ -993,15 +993,15 @@ $$
 
 第一项是：
 
-$$
+```math
 -u_o^{\top}v_c
-$$
+```
 
 它只含有真实上下文词对应的向量。
 
 因此：
 
-$$
+```math
 \frac{\partial}{\partial u_w}
 \left(-u_o^{\top}v_c\right)
 =
@@ -1009,24 +1009,24 @@ $$
 -v_c,&w=o\\
 0,&w\ne o
 \end{cases}
-$$
+```
 
 用指示函数可以统一写成：
 
-$$
+```math
 -\mathbf{1}[w=o]v_c
-$$
+```
 
 指示函数定义为：
 
-$$
+```math
 \mathbf{1}[w=o]
 =
 \begin{cases}
 1,&w=o\\
 0,&w\ne o
 \end{cases}
-$$
+```
 
 它的作用只是把两种情况压缩进同一个公式。
 
@@ -1036,44 +1036,44 @@ $$
 
 令：
 
-$$
+```math
 Z
 =
 \sum_{x\in V}\exp(u_x^{\top}v_c)
-$$
+```
 
 根据链式法则：
 
-$$
+```math
 \frac{\partial\log Z}{\partial u_w}
 =
 \frac{1}{Z}
 \frac{\partial Z}{\partial u_w}
-$$
+```
 
 求和中只有满足：
 
-$$
+```math
 x=w
-$$
+```
 
 的那一项真正含有当前变量：
 
-$$
+```math
 u_w
-$$
+```
 
 所以：
 
-$$
+```math
 \frac{\partial Z}{\partial u_w}
 =
 \exp(u_w^{\top}v_c)v_c
-$$
+```
 
 因此：
 
-$$
+```math
 \frac{\partial\log Z}{\partial u_w}
 =
 \frac{
@@ -1083,21 +1083,21 @@ $$
 \sum_{x\in V}\exp(u_x^{\top}v_c)
 }
 v_c
-$$
+```
 
 分数部分正是：
 
-$$
+```math
 P(w\mid c)
-$$
+```
 
 于是：
 
-$$
+```math
 \frac{\partial\log Z}{\partial u_w}
 =
 P(w\mid c)v_c
-$$
+```
 
 ---
 
@@ -1105,13 +1105,13 @@ $$
 
 最终得到：
 
-$$
+```math
 \frac{\partial J_{c,o}}{\partial u_w}
 =
 \left(
 P(w\mid c)-\mathbf{1}[w=o]
 \right)v_c
-$$
+```
 
 这个公式最好拆成两种情况理解。
 
@@ -1121,32 +1121,32 @@ $$
 
 当：
 
-$$
+```math
 w=o
-$$
+```
 
 指示函数等于：
 
-$$
+```math
 \mathbf{1}[w=o]=1
-$$
+```
 
 因此：
 
-$$
+```math
 \frac{\partial J}{\partial u_o}
 =
 \left(P(o\mid c)-1\right)v_c
-$$
+```
 
 梯度下降更新为：
 
-$$
+```math
 u_o
 \leftarrow
 u_o-
 \eta\left(P(o\mid c)-1\right)v_c
-$$
+```
 
 因为概率通常小于一，所以系数通常为负。减去负方向后，会把真实上下文向量朝中心词向量方向拉近，从而增大正确词的点积。
 
@@ -1156,40 +1156,40 @@ $$
 
 当：
 
-$$
+```math
 w\ne o
-$$
+```
 
 指示函数等于：
 
-$$
+```math
 \mathbf{1}[w=o]=0
-$$
+```
 
 所以：
 
-$$
+```math
 \frac{\partial J}{\partial u_w}
 =
 P(w\mid c)v_c
-$$
+```
 
 梯度下降更新为：
 
-$$
+```math
 u_w
 \leftarrow
 u_w-
 \eta P(w\mid c)v_c
-$$
+```
 
 这会降低错误候选词与中心词的匹配程度。
 
 一个错误词当前被分配的概率越大：
 
-$$
+```math
 P(w\mid c)
-$$
+```
 
 它受到的纠正力度就越大。
 
@@ -1199,23 +1199,23 @@ $$
 
 当前训练对是：
 
-$$
+```math
 (c,o)
 =
 (\text{cat},\text{sat})
-$$
+```
 
 词表是：
 
-$$
+```math
 V
 =
 \{\text{cat},\text{sat},\text{on},\text{mat}\}
-$$
+```
 
 正确词概率为：
 
-$$
+```math
 P(\text{sat}\mid\text{cat})
 =
 \frac{
@@ -1230,33 +1230,33 @@ P(\text{sat}\mid\text{cat})
 +
 \exp(u_{\text{mat}}^{\top}v_{\text{cat}})
 }
-$$
+```
 
 对正确上下文向量的梯度是：
 
-$$
+```math
 \frac{\partial J}{\partial u_{\text{sat}}}
 =
 \left(
 P(\text{sat}\mid\text{cat})-1
 \right)v_{\text{cat}}
-$$
+```
 
 对错误候选词 `on` 的上下文向量的梯度是：
 
-$$
+```math
 \frac{\partial J}{\partial u_{\text{on}}}
 =
 P(\text{on}\mid\text{cat})v_{\text{cat}}
-$$
+```
 
 对错误候选词 `mat` 的上下文向量的梯度是：
 
-$$
+```math
 \frac{\partial J}{\partial u_{\text{mat}}}
 =
 P(\text{mat}\mid\text{cat})v_{\text{cat}}
-$$
+```
 
 训练的总体效果是：
 
@@ -1268,7 +1268,7 @@ $$
 
 将所有上下文向量按行组成矩阵：
 
-$$
+```math
 U
 =
 \begin{bmatrix}
@@ -1279,67 +1279,67 @@ u_{|V|}^{\top}
 \end{bmatrix}
 \in
 \mathbb{R}^{|V|\times d}
-$$
+```
 
 所有候选词的分数组成向量：
 
-$$
+```math
 z=Uv_c
-$$
+```
 
 预测概率分布为：
 
-$$
+```math
 \widehat{y}
 =
 \operatorname{softmax}(z)
-$$
+```
 
 真实上下文词对应的 one-hot 标签向量记为：
 
-$$
+```math
 y
-$$
+```
 
 单样本交叉熵损失是：
 
-$$
+```math
 J
 =
 -y^{\top}\log\widehat{y}
-$$
+```
 
 最重要的梯度结果是：
 
-$$
+```math
 \frac{\partial J}{\partial z}
 =
 \widehat{y}-y
-$$
+```
 
 继续使用链式法则：
 
-$$
+```math
 \frac{\partial J}{\partial v_c}
 =
 U^{\top}(\widehat{y}-y)
-$$
+```
 
-$$
+```math
 \frac{\partial J}{\partial U}
 =
 (\widehat{y}-y)v_c^{\top}
-$$
+```
 
 这一组公式的核心思想是：
 
-$$
+```math
 \text{梯度信号}
 =
 \text{模型预测}
 -
 \text{真实标签}
-$$
+```
 
 ---
 
@@ -1347,34 +1347,34 @@ $$
 
 模型使用梯度下降更新全部参数：
 
-$$
+```math
 \theta
 \leftarrow
 \theta-
 \eta\nabla_{\theta}J
-$$
+```
 
 其中：
 
-$$
-\eta:	ext{学习率}
-$$
+```math
+\eta:\text{学习率}
+```
 
-$$
-\nabla_{\theta}J:	ext{损失对所有参数的梯度}
-$$
+```math
+\nabla_{\theta}J:\text{损失对所有参数的梯度}
+```
 
 完整 Softmax 对一个训练对进行计算时，会涉及：
 
-$$
+```math
 v_c
-$$
+```
 
 以及词表中的全部上下文向量：
 
-$$
+```math
 \{u_w\mid w\in V\}
-$$
+```
 
 这也是完整 Softmax 在大词表上计算昂贵的重要原因。
 
@@ -1388,15 +1388,15 @@ $$
 
 完整 Softmax 每个训练对都需要计算：
 
-$$
+```math
 \sum_{w\in V}\exp(u_w^{\top}v_c)
-$$
+```
 
 计算复杂度大约为：
 
-$$
+```math
 O(|V|d)
-$$
+```
 
 当词表很大时，这一计算非常昂贵。
 
@@ -1410,23 +1410,23 @@ Negative Sampling 的思想是：
 
 真实中心词—上下文词训练对是：
 
-$$
+```math
 (c,o)
-$$
+```
 
 它是正样本。
 
 再从某个噪声分布中抽取若干负样本词：
 
-$$
+```math
 n_1,n_2,\ldots,n_K
-$$
+```
 
 对应的错误词对是：
 
-$$
+```math
 (c,n_1),(c,n_2),\ldots,(c,n_K)
-$$
+```
 
 ---
 
@@ -1434,25 +1434,25 @@ $$
 
 负采样使用 Sigmoid：
 
-$$
+```math
 \sigma(z)
 =
 \frac{1}{1+e^{-z}}
-$$
+```
 
 正样本希望：
 
-$$
+```math
 u_o^{\top}v_c
-$$
+```
 
 变大。
 
 负样本希望：
 
-$$
+```math
 u_{n_k}^{\top}v_c
-$$
+```
 
 变小。
 
@@ -1462,42 +1462,42 @@ $$
 
 单样本损失是：
 
-$$
+```math
 J_{\mathrm{NS}}
 =
 -\log\sigma(u_o^{\top}v_c)
 -
 \sum_{k=1}^{K}
 \log\sigma(-u_{n_k}^{\top}v_c)
-$$
+```
 
 第一部分：
 
-$$
+```math
 -\log\sigma(u_o^{\top}v_c)
-$$
+```
 
 鼓励正确词对拥有较大的点积。
 
 第二部分：
 
-$$
+```math
 -\sum_{k=1}^{K}\log\sigma(-u_{n_k}^{\top}v_c)
-$$
+```
 
 鼓励随机错误词对拥有较小的点积。
 
 计算复杂度约为：
 
-$$
+```math
 O(Kd)
-$$
+```
 
 通常：
 
-$$
+```math
 K\ll |V|
-$$
+```
 
 因此比完整 Softmax 快得多。
 
@@ -1517,52 +1517,52 @@ Hierarchical Softmax 把词表中的所有词放到一棵二叉树的叶节点�
 
 若目标词的路径经过：
 
-$$
+```math
 n_1,n_2,\ldots,n_L
-$$
+```
 
 个内部节点，并使用：
 
-$$
+```math
 s_i\in\{+1,-1\}
-$$
+```
 
 表示在第：
 
-$$
+```math
 i
-$$
+```
 
 个节点上目标路径对应的正负分支，那么一种常见写法是：
 
-$$
+```math
 P(w\mid c)
 =
 \prod_{i=1}^{L}
 \sigma(s_i u_{n_i}^{\top}v_c)
-$$
+```
 
 其中：
 
-$$
-u_{n_i}:	ext{第 }i\text{ 个内部节点的参数向量}
-$$
+```math
+u_{n_i}:\text{第 }i\text{ 个内部节点的参数向量}
+```
 
-$$
-s_i:	ext{目标词路径在该节点要求选择的分支标记}
-$$
+```math
+s_i:\text{目标词路径在该节点要求选择的分支标记}
+```
 
 若二叉树较平衡，路径长度大约是：
 
-$$
+```math
 L\approx\log_2|V|
-$$
+```
 
 因此计算复杂度约为：
 
-$$
+```math
 O(d\log|V|)
-$$
+```
 
 核心思想是：
 
@@ -1574,25 +1574,25 @@ $$
 
 完整 Softmax 的复杂度为：
 
-$$
+```math
 O(|V|d)
-$$
+```
 
 它直接产生整个词表上的归一化概率分布。
 
 Hierarchical Softmax 的复杂度为：
 
-$$
+```math
 O(d\log|V|)
-$$
+```
 
 它通过树路径概率定义词的条件概率。
 
 Negative Sampling 的复杂度为：
 
-$$
+```math
 O(Kd)
-$$
+```
 
 它主要用于高效学习词向量，通常不直接给出完整词表上的归一化概率。
 
@@ -1602,15 +1602,15 @@ $$
 
 ### 16.1 词表不是窗口
 
-$$
+```math
 V
-$$
+```
 
 表示整个词表。
 
-$$
+```math
 m
-$$
+```
 
 控制当前中心词周围使用多大的窗口。
 
@@ -1620,25 +1620,25 @@ $$
 
 ### 16.2 三个候选词符号的角色不同
 
-$$
-o:	ext{当前真实上下文词}
-$$
+```math
+o:\text{当前真实上下文词}
+```
 
-$$
-w:	ext{当前准备对其向量求导的候选词}
-$$
+```math
+w:\text{当前准备对其向量求导的候选词}
+```
 
-$$
-x:	ext{求和时遍历整个词表的临时变量}
-$$
+```math
+x:\text{求和时遍历整个词表的临时变量}
+```
 
 ---
 
 ### 16.3 条件相等不是一个新变量
 
-$$
+```math
 w=o
-$$
+```
 
 只是判断：当前选中的候选词是否就是当前训练样本的真实上下文词。
 
@@ -1648,20 +1648,20 @@ $$
 
 对数似然的中心向量梯度是：
 
-$$
+```math
 \frac{\partial\log P(o\mid c)}{\partial v_c}
 =
 u_o-
 \sum_{x\in V}P(x\mid c)u_x
-$$
+```
 
 负对数损失的中心向量梯度是：
 
-$$
+```math
 \frac{\partial J}{\partial v_c}
 =
 \sum_{x\in V}P(x\mid c)u_x-u_o
-$$
+```
 
 两者互为相反数。
 
@@ -1669,9 +1669,9 @@ $$
 
 ### 16.5 排除中心位置不等于禁止相同词形
 
-$$
+```math
 j\ne 0
-$$
+```
 
 只排除中心词自身所在的位置。
 
@@ -1683,89 +1683,89 @@ $$
 
 ### 17.1 Skip-gram 总损失
 
-$$
+```math
 J(\theta)
 =
 -\frac{1}{T}
 \sum_{t=1}^{T}
 \sum_{\substack{-m\le j\le m\\j\ne 0}}
 \log P(w_{t+j}\mid w_t;\theta)
-$$
+```
 
 ### 17.2 Softmax 条件概率
 
-$$
+```math
 P(o\mid c)
 =
 \frac{\exp(u_o^{\top}v_c)}
 {\sum_{w\in V}\exp(u_w^{\top}v_c)}
-$$
+```
 
 ### 17.3 单样本负对数损失
 
-$$
+```math
 J_{c,o}
 =
 -u_o^{\top}v_c
 +
 \log\sum_{x\in V}\exp(u_x^{\top}v_c)
-$$
+```
 
 ### 17.4 对中心词向量的梯度
 
-$$
+```math
 \frac{\partial J}{\partial v_c}
 =
 \sum_{x\in V}P(x\mid c)u_x-u_o
-$$
+```
 
 ### 17.5 对任意上下文词向量的梯度
 
-$$
+```math
 \frac{\partial J}{\partial u_w}
 =
 \left(P(w\mid c)-\mathbf{1}[w=o]\right)v_c
-$$
+```
 
 ### 17.6 矩阵形式
 
-$$
+```math
 \frac{\partial J}{\partial z}
 =
 \widehat{y}-y
-$$
+```
 
-$$
+```math
 \frac{\partial J}{\partial v_c}
 =
 U^{\top}(\widehat{y}-y)
-$$
+```
 
-$$
+```math
 \frac{\partial J}{\partial U}
 =
 (\widehat{y}-y)v_c^{\top}
-$$
+```
 
 ### 17.7 Negative Sampling 损失
 
-$$
+```math
 J_{\mathrm{NS}}
 =
 -\log\sigma(u_o^{\top}v_c)
 -
 \sum_{k=1}^{K}
 \log\sigma(-u_{n_k}^{\top}v_c)
-$$
+```
 
 ### 17.8 Hierarchical Softmax 路径概率
 
-$$
+```math
 P(w\mid c)
 =
 \prod_{i=1}^{L}
 \sigma(s_i u_{n_i}^{\top}v_c)
-$$
+```
 
 ---
 
@@ -1775,10 +1775,10 @@ $$
 
 最核心的数学思想是：
 
-$$
+```math
 \text{梯度信号}
 =
 \text{模型当前预测}
 -
 \text{真实答案}
-$$
+```
