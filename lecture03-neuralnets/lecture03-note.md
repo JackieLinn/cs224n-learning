@@ -29,83 +29,83 @@
 
 一层神经网络通常先做仿射变换：
 
-$$
+```math
 z = Wx + b
-$$
+```
 
 然后逐元素应用非线性函数：
 
-$$
+```math
 a = f(z)
-$$
+```
 
 符号说明：
 
 - 输入向量：
 
-$$
+```math
 x
-$$
+```
 
 - 权重矩阵：
 
-$$
+```math
 W
-$$
+```
 
 - 偏置向量：
 
-$$
+```math
 b
-$$
+```
 
 - 激活前的线性结果，也常称为 pre-activation：
 
-$$
+```math
 z
-$$
+```
 
 - 激活函数：
 
-$$
+```math
 f
-$$
+```
 
 - 该层的输出：
 
-$$
+```math
 a
-$$
+```
 
 如果输入维度为：
 
-$$
+```math
 m
-$$
+```
 
 隐藏层维度为：
 
-$$
+```math
 n
-$$
+```
 
 那么各对象的形状可以写成：
 
-$$
+```math
 x \in \mathbb{R}^{m \times 1}
-$$
+```
 
-$$
+```math
 W \in \mathbb{R}^{n \times m}
-$$
+```
 
-$$
+```math
 b \in \mathbb{R}^{n \times 1}
-$$
+```
 
-$$
+```math
 z,a \in \mathbb{R}^{n \times 1}
-$$
+```
 
 矩阵形式的意义是：一次性并行计算整层所有神经元，而不是逐个神经元单独书写公式。
 
@@ -115,43 +115,43 @@ $$
 
 假设两层网络都只有线性变换：
 
-$$
+```math
 h = W_1x
-$$
+```
 
-$$
+```math
 y = W_2h
-$$
+```
 
 代入后得到：
 
-$$
+```math
 y = W_2W_1x
-$$
+```
 
 令：
 
-$$
+```math
 W = W_2W_1
-$$
+```
 
 那么整个两层网络仍然只是：
 
-$$
+```math
 y = Wx
-$$
+```
 
 因此，无论叠多少个纯线性层，最后都能合并成一个线性变换，表达能力没有本质增加。
 
 加入非线性后：
 
-$$
+```math
 h = f(W_1x+b_1)
-$$
+```
 
-$$
+```math
 y = W_2h+b_2
-$$
+```
 
 网络就不能再简单压缩成一个矩阵乘法，因此能够表示更复杂的非线性函数。
 
@@ -159,33 +159,33 @@ $$
 
 Sigmoid：
 
-$$
+```math
 \sigma(z)=\frac{1}{1+e^{-z}}
-$$
+```
 
 双曲正切与 Sigmoid 的关系：
 
-$$
+```math
 \tanh(z)=2\sigma(2z)-1
-$$
+```
 
 ReLU：
 
-$$
+```math
 \operatorname{ReLU}(z)=\max(z,0)
-$$
+```
 
 Swish：
 
-$$
+```math
 \operatorname{Swish}(x)=x\sigma(x)
-$$
+```
 
 课件给出的 GELU 近似形式为：
 
-$$
+```math
 \operatorname{GELU}(x)\approx x\sigma(1.702x)
-$$
+```
 
 课件强调：深层网络通常首先尝试 ReLU；Transformer 中经常使用 GELU 或类似函数。
 
@@ -195,31 +195,31 @@ $$
 
 神经网络训练的目标是最小化损失函数：
 
-$$
+```math
 J(\theta)
-$$
+```
 
 其中所有模型参数统称为：
 
-$$
+```math
 \theta
-$$
+```
 
 梯度下降更新公式是：
 
-$$
+```math
 \theta^{\text{new}}
 =
 \theta^{\text{old}}
 -
 \alpha\nabla_{\theta}J(\theta)
-$$
+```
 
 其中学习率是：
 
-$$
+```math
 \alpha
-$$
+```
 
 梯度表示损失增大最快的方向，因此为了减小损失，需要沿负梯度方向更新。
 
@@ -233,15 +233,15 @@ $$
 
 如果函数只有一个输入和一个输出：
 
-$$
+```math
 f:\mathbb{R}\rightarrow\mathbb{R}
-$$
+```
 
 使用普通导数：
 
-$$
+```math
 \frac{df}{dx}
-$$
+```
 
 它描述输入发生微小变化时，输出大约变化多少。
 
@@ -249,13 +249,13 @@ $$
 
 如果函数有多个输入、一个输出：
 
-$$
+```math
 f:\mathbb{R}^{n}\rightarrow\mathbb{R}
-$$
+```
 
 梯度是所有偏导数组成的向量：
 
-$$
+```math
 \nabla_xf
 =
 \begin{bmatrix}
@@ -264,29 +264,29 @@ $$
 \vdots\\
 \frac{\partial f}{\partial x_n}
 \end{bmatrix}
-$$
+```
 
 ### 5.3 向量对向量
 
 如果函数有多个输入和多个输出：
 
-$$
+```math
 f:\mathbb{R}^{n}\rightarrow\mathbb{R}^{m}
-$$
+```
 
 使用 Jacobian 矩阵：
 
-$$
+```math
 J_{ij}
 =
 \frac{\partial f_i}{\partial x_j}
-$$
+```
 
 Jacobian 的形状是：
 
-$$
+```math
 m\times n
-$$
+```
 
 它记录每一个输出分量对每一个输入分量的偏导数。
 
@@ -296,22 +296,22 @@ $$
 
 对于标量复合函数：
 
-$$
+```math
 y=g(x)
-$$
+```
 
-$$
+```math
 L=f(y)
-$$
+```
 
 有：
 
-$$
+```math
 \frac{\partial L}{\partial x}
 =
 \frac{\partial L}{\partial y}
 \frac{\partial y}{\partial x}
-$$
+```
 
 对于向量函数，链式法则对应 Jacobian 的乘法。
 
@@ -323,27 +323,27 @@ $$
 
 假设：
 
-$$
+```math
 h=f(z)
-$$
+```
 
 并且激活函数逐元素作用：
 
-$$
+```math
 h_i=f(z_i)
-$$
+```
 
 那么不同位置之间互不直接依赖，因此 Jacobian 是对角矩阵：
 
-$$
+```math
 \frac{\partial h}{\partial z}
 =
 \operatorname{diag}\left(f'(z)\right)
-$$
+```
 
 展开后：
 
-$$
+```math
 \frac{\partial h}{\partial z}
 =
 \begin{bmatrix}
@@ -352,15 +352,15 @@ f'(z_1)&0&\cdots&0\\
 \vdots&\vdots&\ddots&\vdots\\
 0&0&\cdots&f'(z_n)
 \end{bmatrix}
-$$
+```
 
 因为它是对角矩阵，实际实现时通常不显式构造整个矩阵，而使用逐元素乘法。
 
 Hadamard 逐元素乘法记作：
 
-$$
+```math
 \odot
-$$
+```
 
 ---
 
@@ -376,7 +376,7 @@ museums  in  Paris  are  amazing
 
 拼接输入写成：
 
-$$
+```math
 x=
 \begin{bmatrix}
 x_{\text{museums}}\\
@@ -385,41 +385,41 @@ x_{\text{Paris}}\\
 x_{\text{are}}\\
 x_{\text{amazing}}
 \end{bmatrix}
-$$
+```
 
 如果每个词向量维度为：
 
-$$
+```math
 d
-$$
+```
 
 那么输入维度为：
 
-$$
+```math
 x\in\mathbb{R}^{5d\times1}
-$$
+```
 
 网络先计算隐藏层：
 
-$$
+```math
 z=Wx+b
-$$
+```
 
-$$
+```math
 h=f(z)
-$$
+```
 
 然后计算一个标量分数：
 
-$$
+```math
 s=u^Th
-$$
+```
 
 如果需要二分类概率，可以再使用 Sigmoid：
 
-$$
+```math
 \hat y=\sigma(s)
-$$
+```
 
 课件为了集中讲矩阵微积分，先对分数求梯度，而不是继续展开损失函数。
 
@@ -435,59 +435,59 @@ $$
 
 网络拆成：
 
-$$
+```math
 z=Wx+b
-$$
+```
 
-$$
+```math
 h=f(z)
-$$
+```
 
-$$
+```math
 s=u^Th
-$$
+```
 
 目标之一是求偏置的梯度：
 
-$$
+```math
 \frac{\partial s}{\partial b}
-$$
+```
 
 链式法则为：
 
-$$
+```math
 \frac{\partial s}{\partial b}
 =
 \frac{\partial s}{\partial h}
 \frac{\partial h}{\partial z}
 \frac{\partial z}{\partial b}
-$$
+```
 
 各局部 Jacobian 分别为：
 
-$$
+```math
 \frac{\partial s}{\partial h}=u^T
-$$
+```
 
-$$
+```math
 \frac{\partial h}{\partial z}
 =
 \operatorname{diag}\left(f'(z)\right)
-$$
+```
 
-$$
+```math
 \frac{\partial z}{\partial b}=I
-$$
+```
 
 所以在 Jacobian 的行向量约定下：
 
-$$
+```math
 \frac{\partial s}{\partial b}
 =
 u^T\operatorname{diag}\left(f'(z)\right)I
 =
 u^T\odot f'(z)
-$$
+```
 
 > 这里使用的是 Jacobian 行向量写法；实际实现通常会把结果转成与偏置同形的列向量。
 
@@ -497,29 +497,29 @@ $$
 
 计算不同参数的梯度时，下面这部分会反复出现：
 
-$$
+```math
 \frac{\partial s}{\partial h}
 \frac{\partial h}{\partial z}
-$$
+```
 
 为了避免重复计算，课件把它缓存为误差信号。
 
 在 Jacobian 行向量约定下，定义：
 
-$$
+```math
 \delta_{\mathrm{row}}
 =
 \frac{\partial s}{\partial z}
 =u^T\odot f'(z)
-$$
+```
 
 于是偏置的 Jacobian 可以直接写成：
 
-$$
+```math
 \frac{\partial s}{\partial b}
 =
 \delta_{\mathrm{row}}
-$$
+```
 
 权重梯度也可以继续复用相同的中间量，而不必重新计算从输出到隐藏层的整条链式法则。
 
@@ -537,70 +537,70 @@ $$
 
 如果：
 
-$$
+```math
 W\in\mathbb{R}^{n\times m}
-$$
+```
 
 那么：
 
-$$
+```math
 \frac{\partial s}{\partial W}
 \in
 \mathbb{R}^{n\times m}
-$$
+```
 
 如果：
 
-$$
+```math
 b\in\mathbb{R}^{n\times1}
-$$
+```
 
 那么：
 
-$$
+```math
 \frac{\partial s}{\partial b}
 \in
 \mathbb{R}^{n\times1}
-$$
+```
 
 在 shape convention 下，把误差信号写成列向量：
 
-$$
+```math
 \delta
 =
 \frac{\partial s}{\partial z}
 =u\odot f'(z)
-$$
+```
 
 于是常用梯度公式为：
 
 ### 对输出层向量求梯度
 
-$$
+```math
 \frac{\partial s}{\partial u}=h
-$$
+```
 
 ### 对偏置求梯度
 
-$$
+```math
 \frac{\partial s}{\partial b}=\delta
-$$
+```
 
 ### 对权重矩阵求梯度
 
-$$
+```math
 \frac{\partial s}{\partial W}
 =
 \delta x^T
-$$
+```
 
 ### 对输入求梯度
 
-$$
+```math
 \frac{\partial s}{\partial x}
 =
 W^T\delta
-$$
+```
 
 这些公式的形状分别与对应参数或输入相同。
 
@@ -610,69 +610,69 @@ $$
 
 对于线性层：
 
-$$
+```math
 z=Wx+b
-$$
+```
 
 单个权重只影响对应的一个输出分量。
 
 具体来说：
 
-$$
+```math
 z_i
 =
 \sum_{j=1}^{m}W_{ij}x_j+b_i
-$$
+```
 
 因此：
 
-$$
+```math
 \frac{\partial z_i}{\partial W_{ij}}
 =
 x_j
-$$
+```
 
 又因为误差信号中的第一个分量表示：
 
-$$
+```math
 \delta_i
 =
 \frac{\partial s}{\partial z_i}
-$$
+```
 
 所以：
 
-$$
+```math
 \frac{\partial s}{\partial W_{ij}}
 =
 \delta_i x_j
-$$
+```
 
 把所有位置放回矩阵，得到：
 
-$$
+```math
 \frac{\partial s}{\partial W}
 =
 \delta x^T
-$$
+```
 
 其中：
 
-$$
+```math
 \delta\in\mathbb{R}^{n\times1}
-$$
+```
 
-$$
+```math
 x^T\in\mathbb{R}^{1\times m}
-$$
+```
 
 所以：
 
-$$
+```math
 \delta x^T
 \in
 \mathbb{R}^{n\times m}
-$$
+```
 
 正好与权重矩阵形状一致。
 
@@ -697,46 +697,46 @@ $$
 
 假设某个节点计算：
 
-$$
+```math
 y=g(x)
-$$
+```
 
 最终损失为：
 
-$$
+```math
 L
-$$
+```
 
 该节点从后方接收到的上游梯度是：
 
-$$
+```math
 \frac{\partial L}{\partial y}
-$$
+```
 
 该节点自己的局部梯度是：
 
-$$
+```math
 \frac{\partial y}{\partial x}
-$$
+```
 
 传给前一个节点的梯度是：
 
-$$
+```math
 \frac{\partial L}{\partial x}
 =
 \frac{\partial L}{\partial y}
 \frac{\partial y}{\partial x}
-$$
+```
 
 课件将其概括为：
 
-$$
+```math
 \text{downstream gradient}
 =
 \text{upstream gradient}
 \times
 \text{local gradient}
-$$
+```
 
 名称可能因教材而异，但数学关系始终是链式法则。
 
@@ -746,39 +746,39 @@ $$
 
 课件使用函数：
 
-$$
+```math
 f(x,y,z)=(x+y)\max(y,z)
-$$
+```
 
 给定：
 
-$$
+```math
 x=1
-$$
+```
 
-$$
+```math
 y=2
-$$
+```
 
-$$
+```math
 z=0
-$$
+```
 
 ### 15.1 拆成简单节点
 
 定义：
 
-$$
+```math
 a=x+y
-$$
+```
 
-$$
+```math
 b=\max(y,z)
-$$
+```
 
-$$
+```math
 f=ab
-$$
+```
 
 计算图可以概括为：
 
@@ -795,151 +795,151 @@ z ──┘
 
 加法节点：
 
-$$
+```math
 a=1+2=3
-$$
+```
 
 最大值节点：
 
-$$
+```math
 b=\max(2,0)=2
-$$
+```
 
 乘法节点：
 
-$$
+```math
 f=3\times2=6
-$$
+```
 
 最终输出为：
 
-$$
+```math
 f=6
-$$
+```
 
 ### 15.3 局部梯度
 
 加法节点：
 
-$$
+```math
 \frac{\partial a}{\partial x}=1
-$$
+```
 
-$$
+```math
 \frac{\partial a}{\partial y}=1
-$$
+```
 
 因为当前：
 
-$$
+```math
 y>z
-$$
+```
 
 最大值节点的局部梯度是：
 
-$$
+```math
 \frac{\partial b}{\partial y}=1
-$$
+```
 
-$$
+```math
 \frac{\partial b}{\partial z}=0
-$$
+```
 
 乘法节点：
 
-$$
+```math
 \frac{\partial f}{\partial a}=b=2
-$$
+```
 
-$$
+```math
 \frac{\partial f}{\partial b}=a=3
-$$
+```
 
 ### 15.4 反向传播
 
 从输出开始：
 
-$$
+```math
 \frac{\partial f}{\partial f}=1
-$$
+```
 
 经过乘法节点，传给两个输入的梯度：
 
-$$
+```math
 \frac{\partial f}{\partial a}
 =
 1\times2
 =
 2
-$$
+```
 
-$$
+```math
 \frac{\partial f}{\partial b}
 =
 1\times3
 =
 3
-$$
+```
 
 经过最大值节点：
 
-$$
+```math
 \left.\frac{\partial f}{\partial y}\right|_{\max}
 =
 3\times1
 =
 3
-$$
+```
 
-$$
+```math
 \frac{\partial f}{\partial z}
 =
 3\times0
 =
 0
-$$
+```
 
 经过加法节点：
 
-$$
+```math
 \frac{\partial f}{\partial x}
 =
 2\times1
 =
 2
-$$
+```
 
-$$
+```math
 \left.\frac{\partial f}{\partial y}\right|_{+}
 =
 2\times1
 =
 2
-$$
+```
 
 ### 15.5 分支处梯度为什么相加
 
 变量：
 
-$$
+```math
 y
-$$
+```
 
 同时通过加法节点和最大值节点影响输出，所以它有两条影响路径。
 
 总梯度是所有路径贡献之和：
 
-$$
+```math
 \frac{\partial f}{\partial y}
 =
 2+3
 =
 5
-$$
+```
 
 最终结果：
 
-$$
+```math
 \boxed{
 \frac{\partial f}{\partial x}=2,
 \qquad
@@ -947,7 +947,7 @@ $$
 \qquad
 \frac{\partial f}{\partial z}=0
 }
-$$
+```
 
 这里体现了计算图的另一条重要规则：
 
@@ -961,19 +961,19 @@ $$
 
 如果：
 
-$$
+```math
 y=x_1+x_2
-$$
+```
 
 则：
 
-$$
+```math
 \frac{\partial y}{\partial x_1}=1
-$$
+```
 
-$$
+```math
 \frac{\partial y}{\partial x_2}=1
-$$
+```
 
 所以加法节点会把上游梯度原样分发给每个输入。
 
@@ -981,19 +981,19 @@ $$
 
 如果：
 
-$$
+```math
 y=x_1x_2
-$$
+```
 
 则：
 
-$$
+```math
 \frac{\partial y}{\partial x_1}=x_2
-$$
+```
 
-$$
+```math
 \frac{\partial y}{\partial x_2}=x_1
-$$
+```
 
 所以乘法节点会交换另一个输入的值，并乘到上游梯度上。
 
@@ -1001,9 +1001,9 @@ $$
 
 如果：
 
-$$
+```math
 y=\max(x_1,x_2)
-$$
+```
 
 它会把梯度路由给前向传播时取到最大值的输入，另一个输入得到零梯度。
 
@@ -1026,9 +1026,9 @@ $$
 
 首先初始化：
 
-$$
+```math
 \frac{\partial L}{\partial L}=1
-$$
+```
 
 然后：
 
@@ -1040,13 +1040,13 @@ $$
 
 对一个具有多个后继节点的变量，通用形式是：
 
-$$
+```math
 \frac{\partial L}{\partial x}
 =
 \sum_{i=1}^{n}
 \frac{\partial L}{\partial y_i}
 \frac{\partial y_i}{\partial x}
-$$
+```
 
 正确实现时，反向传播与前向传播具有相同量级的时间复杂度，而不是为每个参数重新执行一次完整求导。
 
@@ -1114,31 +1114,31 @@ optimizer.step()
 
 以乘法节点为例：
 
-$$
+```math
 z=xy
-$$
+```
 
 反向传播需要：
 
-$$
+```math
 \frac{\partial z}{\partial x}=y
-$$
+```
 
-$$
+```math
 \frac{\partial z}{\partial y}=x
-$$
+```
 
 因此前向传播时必须保存：
 
-$$
+```math
 x
-$$
+```
 
 和：
 
-$$
+```math
 y
-$$
+```
 
 才能在反向传播时使用。
 
@@ -1152,17 +1152,17 @@ $$
 
 为了检查手写梯度是否正确，可以使用中心差分近似：
 
-$$
+```math
 f'(x)
 \approx
 \frac{f(x+h)-f(x-h)}{2h}
-$$
+```
 
 课件建议使用较小的：
 
-$$
+```math
 h\approx10^{-4}
-$$
+```
 
 数值梯度的优点：
 
@@ -1194,19 +1194,19 @@ $$
 
 权重梯度必须与权重矩阵同形：
 
-$$
+```math
 \frac{\partial L}{\partial W}
 \in
 \mathbb{R}^{n\times m}
-$$
+```
 
 而：
 
-$$
+```math
 \delta x^T
 \in
 \mathbb{R}^{n\times m}
-$$
+```
 
 所以外积形式自然满足形状要求。
 
@@ -1269,101 +1269,101 @@ optimizer.step()
 
 神经网络层：
 
-$$
+```math
 z=Wx+b
-$$
+```
 
-$$
+```math
 h=f(z)
-$$
+```
 
 输出分数：
 
-$$
+```math
 s=u^Th
-$$
+```
 
 激活函数的 Jacobian：
 
-$$
+```math
 \frac{\partial h}{\partial z}
 =
 \operatorname{diag}\left(f'(z)\right)
-$$
+```
 
 列向量形式的误差信号：
 
-$$
+```math
 \delta
 =
 \frac{\partial s}{\partial z}
 =u\odot f'(z)
-$$
+```
 
 输出层向量梯度：
 
-$$
+```math
 \frac{\partial s}{\partial u}=h
-$$
+```
 
 偏置梯度：
 
-$$
+```math
 \frac{\partial s}{\partial b}=\delta
-$$
+```
 
 权重梯度：
 
-$$
+```math
 \frac{\partial s}{\partial W}
 =
 \delta x^T
-$$
+```
 
 输入梯度：
 
-$$
+```math
 \frac{\partial s}{\partial x}
 =
 W^T\delta
-$$
+```
 
 单节点链式法则：
 
-$$
+```math
 \frac{\partial L}{\partial x}
 =
 \frac{\partial L}{\partial y}
 \frac{\partial y}{\partial x}
-$$
+```
 
 分支梯度累加：
 
-$$
+```math
 \frac{\partial L}{\partial x}
 =
 \sum_i
 \frac{\partial L}{\partial y_i}
 \frac{\partial y_i}{\partial x}
-$$
+```
 
 数值梯度：
 
-$$
+```math
 f'(x)
 \approx
 \frac{f(x+h)-f(x-h)}{2h}
-$$
+```
 
 梯度下降：
 
-$$
+```math
 \theta^{\text{new}}
 =
 \theta^{\text{old}}
 -
 \alpha\nabla_{\theta}J(\theta)
-$$
+```
 
 ---
 
