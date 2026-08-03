@@ -172,19 +172,19 @@ Sigmoid：
 ReLU：
 
 ```math
-\operatorname{ReLU}(z)=\max(z,0)
+\mathrm{ReLU}(z)=\max(z,0)
 ```
 
 Swish：
 
 ```math
-\operatorname{Swish}(x)=x\sigma(x)
+\mathrm{Swish}(x)=x\sigma(x)
 ```
 
 课件给出的 GELU 近似形式为：
 
 ```math
-\operatorname{GELU}(x)\approx x\sigma(1.702x)
+\mathrm{GELU}(x)\approx x\sigma(1.702x)
 ```
 
 课件强调：深层网络通常首先尝试 ReLU；Transformer 中经常使用 GELU 或类似函数。
@@ -338,7 +338,7 @@ h_i=f(z_i)
 ```math
 \frac{\partial h}{\partial z}
 =
-\operatorname{diag}\left(f'(z)\right)
+\mathrm{diag}\left(f'(z)\right)
 ```
 
 展开后：
@@ -472,7 +472,7 @@ s=u^Th
 ```math
 \frac{\partial h}{\partial z}
 =
-\operatorname{diag}\left(f'(z)\right)
+\mathrm{diag}\left(f'(z)\right)
 ```
 
 ```math
@@ -484,7 +484,7 @@ s=u^Th
 ```math
 \frac{\partial s}{\partial b}
 =
-u^T\operatorname{diag}\left(f'(z)\right)I
+u^T\mathrm{diag}\left(f'(z)\right)I
 =
 u^T\odot f'(z)
 ```
@@ -1288,7 +1288,7 @@ s=u^Th
 ```math
 \frac{\partial h}{\partial z}
 =
-\operatorname{diag}\left(f'(z)\right)
+\mathrm{diag}\left(f'(z)\right)
 ```
 
 列向量形式的误差信号：

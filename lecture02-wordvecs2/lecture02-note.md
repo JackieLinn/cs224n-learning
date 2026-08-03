@@ -553,9 +553,9 @@ U(w)^{3/4}
 
 | 方法 | 核心任务 | 单样本计算量 | 是否直接给出全词表概率 |
 |---|---|---:|---|
-| Naive Softmax | 从整个词表中选择目标词 | $$O(|V|d)$$ | 是 |
-| Hierarchical Softmax | 沿树路径连续二分类 | $$O(d\log|V|)$$ | 是 |
-| Negative Sampling | 区分真实词对与噪声词对 | $$O(Kd)$$ | 通常不是 |
+| Naive Softmax | 从整个词表中选择目标词 | $O(\lvert V\rvert d)$ | 是 |
+| Hierarchical Softmax | 沿树路径连续二分类 | $O(d\log\lvert V\rvert)$ | 是 |
+| Negative Sampling | 区分真实词对与噪声词对 | $O(Kd)$ | 通常不是 |
 
 最重要的区别是：
 

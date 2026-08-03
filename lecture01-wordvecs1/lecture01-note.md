@@ -1292,7 +1292,7 @@ z=Uv_c
 ```math
 \widehat{y}
 =
-\operatorname{softmax}(z)
+\mathrm{softmax}(z)
 ```
 
 真实上下文词对应的 one-hot 标签向量记为：
